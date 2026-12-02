@@ -25,7 +25,7 @@ python3 -m http.server 4173   # then open http://localhost:4173
 ## Before launch (open items)
 - **Links** — the web app button points to `https://themeed9.github.io/GOfinancialBuild/` (the Expo web build of the current app, in `index.html`) and the Android button to the newest test build, `releases/latest/download/GOfinancial-test.apk` on `themeed9/GOfinancialBuild` (set in `js/main.js`, `LINKS.apk`). The WhatsApp group link, `LINKS.whatsapp`, is still empty and shows a "not live yet" message until you add it.
 - **Share image URL** — set `og:image` in `index.html` to the full URL (`https://<your-domain>/assets/og.jpg`) and add a `canonical` link once the domain is known.
-- **Analytics** — put your Plausible domain in `<meta name="analytics-domain" content="">`. Empty means no analytics script loads. Events: `cta_web_click`, `cta_android_click`, `cta_whatsapp_click`, `faq_open`, `scroll_75`, `demo_add_expense`.
+- **Analytics** — cookie-free, off until a code is set. GoatCounter (free): put your site code in `<meta name="analytics-goatcounter" content="">` in `index.html` (the `CODE` in `CODE.goatcounter.com`). Plausible (paid) still works through `<meta name="analytics-domain">`. Visits are counted automatically; events: `cta_web_click`, `cta_android_click`, `cta_whatsapp_click`, `faq_open`, `scroll_75`, `demo_add_expense` (shown in GoatCounter with readable titles).
 - **Privacy and Terms** — drafts; have them reviewed (NDPA, Google Play data safety).
 - **Typo in design** — the second onboarding photo card reads "money goeos" (baked into the image `assets/carousel-2.webp`).
 - **Google Play (Jan 2027)** — swap the Android button for the Play badge and update the "Is it on the Play Store?" answer in both the FAQ markup and the JSON-LD.

@@ -16,15 +16,45 @@
   var clamp = function (n, a, b) { return Math.min(b, Math.max(a, n)); };
   var fmt = function (n, dec) { return n.toLocaleString('en-US', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); };
 
-  /* ===== Analytics (cookie-free Plausible). Set the domain in <meta name="analytics-domain"> ===== */
+  /* ===== Analytics (cookie-free). Off until a code is set in index.html:
+     <meta name="analytics-goatcounter" content="CODE">  (GoatCounter, free; CODE from CODE.goatcounter.com)
+     <meta name="analytics-domain" content="example.com">  (Plausible, paid)
+     Visits are counted automatically; clicks and other moments are counted as events. ===== */
+  var EVENT_TITLES = {
+    cta_web_click: 'Clicked: Open the web app',
+    cta_android_click: 'Clicked: Download for Android',
+    cta_whatsapp_click: 'Clicked: Join the WhatsApp group',
+    faq_open: 'Opened an FAQ answer',
+    scroll_75: 'Scrolled 75% of the page',
+    demo_add_expense: 'Tried the Add expense demo'
+  };
+  var meta = function (n) { return (($('meta[name="' + n + '"]') || {}).content || '').trim(); };
+  var gcCode = meta('analytics-goatcounter'), plDomain = meta('analytics-domain');
+  var gcQueue = [];
+  if (gcCode && /^[a-z0-9-]+$/i.test(gcCode)) {
+    var gs = document.createElement('script');
+    gs.async = true; gs.src = 'https://gc.zgo.at/count.js';
+    gs.setAttribute('data-goatcounter', 'https://' + gcCode + '.goatcounter.com/count');
+    gs.onload = function () { gcQueue.splice(0).forEach(function (a) { gcSend(a[0], a[1]); }); };
+    document.head.appendChild(gs);
+  } else gcCode = '';
+  function gcSend(n, p) {
+    var title = EVENT_TITLES[n] || n;
+    if (p && p.question) title += ': ' + p.question;
+    window.goatcounter.count({ path: n, title: title, event: true });
+  }
   window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
-  var dom = ($('meta[name="analytics-domain"]') || {}).content || '';
-  if (dom) {
+  if (plDomain) {
     var s = document.createElement('script');
-    s.defer = true; s.setAttribute('data-domain', dom); s.src = 'https://plausible.io/js/script.js';
+    s.defer = true; s.setAttribute('data-domain', plDomain); s.src = 'https://plausible.io/js/script.js';
     document.head.appendChild(s);
   }
-  var track = function (n, p) { try { window.plausible(n, p ? { props: p } : undefined); } catch (e) {} };
+  var track = function (n, p) {
+    try {
+      if (gcCode) { if (window.goatcounter && window.goatcounter.count) gcSend(n, p); else gcQueue.push([n, p]); }
+      if (plDomain) window.plausible(n, p ? { props: p } : undefined);
+    } catch (e) {}
+  };
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-event]');
     if (el) track(el.getAttribute('data-event'));
