@@ -23,7 +23,7 @@ python3 -m http.server 4173   # then open http://localhost:4173
 3. Deploy. Every push to `main` redeploys.
 
 ## Before launch (open items)
-- **Links** — the web app button points to `https://g-ofinancial-build.vercel.app` (in `index.html`) and the Android button to the newest test build, `releases/latest/download/GOfinancial-test.apk` on `themeed9/GOfinancialBuild` (set in `js/main.js`, `LINKS.apk`). The WhatsApp group link, `LINKS.whatsapp`, is still empty and shows a "not live yet" message until you add it.
+- **Links** — the web app button points to `https://themeed9.github.io/GOfinancialBuild/` (the Expo web build of the current app, in `index.html`) and the Android button to the newest test build, `releases/latest/download/GOfinancial-test.apk` on `themeed9/GOfinancialBuild` (set in `js/main.js`, `LINKS.apk`). The WhatsApp group link, `LINKS.whatsapp`, is still empty and shows a "not live yet" message until you add it.
 - **Share image URL** — set `og:image` in `index.html` to the full URL (`https://<your-domain>/assets/og.jpg`) and add a `canonical` link once the domain is known.
 - **Analytics** — put your Plausible domain in `<meta name="analytics-domain" content="">`. Empty means no analytics script loads. Events: `cta_web_click`, `cta_android_click`, `cta_whatsapp_click`, `faq_open`, `scroll_75`, `demo_add_expense`.
 - **Privacy and Terms** — drafts; have them reviewed (NDPA, Google Play data safety).
