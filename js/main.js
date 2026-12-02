@@ -5,7 +5,7 @@
 
   /* ===== Config: fill these in when the links exist ===== */
   var LINKS = {
-    apk: '',        // Android test build, e.g. 'https://.../gofinancial.apk'
+    apk: 'https://github.com/themeed9/GOfinancialBuild/releases/latest/download/GOfinancial-test.apk', // always the newest test build
     whatsapp: ''    // Tester community WhatsApp group invite link
   };
 
