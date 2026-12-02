@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOfinancial: Log your daily spending in seconds</title>
+<meta name="description" content="Free expense tracker. Log a spend in three taps. No sign-up, works offline, your data stays on your phone.">
+<meta name="theme-color" content="#0E6BF6">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="GOfinancial: Log your daily spending in seconds">
+<meta property="og:description" content="Free expense tracker. Log a spend in three taps. No sign-up, works offline, your data stays on your phone.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="analytics-domain" content="">
+<link rel="stylesheet" href="css/styles.css">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('gof-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})()</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is it free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, it's free to use while we test. If paid extras come later, logging your expenses will stay free."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to create an account?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Pick a username and start. No email, phone number or password."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it connect to my bank?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. You log what you spend yourself. That's what makes it work for cash and small purchases too."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my data stored? Can you see it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your expenses are saved only on your phone. We don't receive your amounts, categories or descriptions. If usage stats are switched on, the app sends only an anonymous ID, phone type, app version, language, currency and a daily \"app opened\" signal, so we can count active users."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work without internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Everything works offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if I change or lose my phone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Today your data lives on that phone only. Export to CSV from Settings to keep a copy. Backup and sync are not available yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it on iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, through the web version in Safari. Tap Share, then \"Add to Home Screen\" to use it like an app. A native iPhone app is planned."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it on the Play Store?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. Android testers can install the test build from our link. The store listing is coming in January 2027."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which currencies are supported?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "49, including Naira, US Dollar, Pound, Euro, Cedi, Rand and Shilling. You can change currency in Settings."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I forgot to log something yesterday. Can I add it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. When adding an expense, pick Yesterday or any earlier day. You can also add from the History screen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I delete my data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Settings, then Delete all data, removes everything from the phone."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav"><div class="nav-in">
+<a class="brand" href="./" aria-label="GOfinancial home"><img src="assets/logo.png" width="30" height="23" alt=""><span>GOfinancial</span></a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="#tour">Tour</a><a href="#faq">FAQ</a></nav>
+<a class="btn b-p b-s" data-magnetic href="#get">Get the app</a>
+</div></header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="h1">
+<div class="spot" aria-hidden="true"></div>
+<div class="wrap c">
+<p class="eyebrow" data-reveal>FRICTIONLESS EXPENSE TRACKING</p>
+<h1 id="h1" data-split><span class="w"><span style="--i:0">Know</span></span> <span class="w"><span style="--i:1">where</span></span> <span class="w"><span style="--i:2">your</span></span><br><span class="w"><span style="--i:0">money</span></span> <span class="w"><span style="--i:1">went</span></span> <span class="w"><span style="--i:2">today.</span></span></h1>
+<p class="lead" data-reveal style="--d:350">Log every spend in three taps. No sign-up, no bank linking, works offline.</p>
+<div data-reveal style="--d:450"><div class="ctas " data-cta>
+<div class="cta-i cta-web"><a class="btn b-p" data-magnetic href="https://themeed9.github.io/GOfinancialBuild" data-event="cta_web_click">Open the web app</a></div>
+<div class="cta-i cta-and"><a class="btn b-o" data-magnetic data-link="apk" href="#apk-pending" data-event="cta_android_click">Download for Android</a><small>Test build. Your phone may ask you to allow installs from this source.</small></div>
+</div></div>
+<p class="fine" data-reveal style="--d:550">Free · Private by design · No bank login required</p>
+</div>
+<div class="stage" id="stage">
+<div class="par" data-depth="-.05" data-px=".25"><div class="phone side l" style="--wn:300"><div class="bez"><div class="screen"><div class="scr ins" aria-hidden="true"><div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM2.6 6.1a7.4 7.4 0 0 1 10.8 0l-1.3 1.4a5.5 5.5 0 0 0-8.2 0zM0 3.2a11 11 0 0 1 16 0l-1.3 1.4a9.1 9.1 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.2"/><rect x="24" y="4.5" width="2.2" height="4" rx="1"/></svg></span></div><i class="isl"></i>
+<div class="i-title"><span>‹</span> Insight</div>
+<div class="i-seg"><span class="on">Month</span><span>Week</span></div>
+<div class="i-card"><div class="i-mo"><span>‹</span> November <span>›</span></div><div class="i-row"><b data-count="112640" data-prefix="₦">₦112,640</b><span class="streak">🔥 12-day streak</span></div>
+<div class="i-dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="i-heat"><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="l0"><b>1</b></i><i class="l1" style="--n:2"><b>2</b></i><i class="l2" style="--n:3"><b>3</b></i><i class="l0" style="--n:4"><b>4</b></i><i class="l3" style="--n:5"><b>5</b></i><i class="l4" style="--n:6"><b>6</b></i><i class="l1" style="--n:7"><b>7</b></i><i class="l2" style="--n:8"><b>8</b></i><i class="l2" style="--n:9"><b>9</b></i><i class="l0" style="--n:10"><b>10</b></i><i class="l2" style="--n:11"><b>11</b></i><i class="l4" style="--n:12"><b>12</b></i><i class="l0" style="--n:13"><b>13</b></i><i class="l1" style="--n:14"><b>14</b></i><i class="l3" style="--n:15"><b>15</b></i><i class="l2" style="--n:16"><b>16</b></i><i class="l0" style="--n:17"><b>17</b></i><i class="l2" style="--n:18"><b>18</b></i><i class="l4" style="--n:19"><b>19</b></i><i class="l2" style="--n:20"><b>20</b></i><i class="l1" style="--n:21"><b>21</b></i><i class="l3" style="--n:22"><b>22</b></i><i class="l3" style="--n:23"><b>23</b></i><i class="l3" style="--n:24"><b>24</b></i><i class="l2" style="--n:25"><b>25</b></i><i class="l2" style="--n:26"><b>26</b></i><i class="l3 cur" style="--n:27"><b>27</b></i><i class="fut"><b>28</b></i><i class="fut"><b>29</b></i></div>
+<div class="i-leg"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div></div>
+<div class="i-call"><b>Fridays are your biggest days — ₦7,100 on average.</b></div>
+<div class="i-bud"><div class="row"><b>Monthly budget</b><b class="blue">₦17,360 left</b></div><div class="bar"><i></i></div><small>₦112,640 of ₦130,000 · includes ₦10,000 carried over</small><div class="btnrow"><span class="pill">Set Budget</span></div></div>
+<i class="hbar"></i></div></div></div></div></div>
+<div class="par" data-depth="-.05" data-px="-.25"><div class="phone side r" style="--wn:300"><div class="bez"><div class="screen"><div class="scr bud" aria-hidden="true"><div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM2.6 6.1a7.4 7.4 0 0 1 10.8 0l-1.3 1.4a5.5 5.5 0 0 0-8.2 0zM0 3.2a11 11 0 0 1 16 0l-1.3 1.4a9.1 9.1 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.2"/><rect x="24" y="4.5" width="2.2" height="4" rx="1"/></svg></span></div><i class="isl"></i>
+<div class="b-title">Set Your Budget</div><p class="b-sub">Track your spending against a budget and see your pulse rate improve</p>
+<div class="b-lab">BUDGET AMOUNT</div><div class="b-in"><span class="sym">₦</span><span class="val" data-type="130,000">0.00</span><i class="caret"></i></div>
+<div class="b-for">This is my budget for:</div>
+<div class="b-seg"><span>Daily</span><span>Weekly</span><span class="on">Monthly</span><span>Yearly</span></div>
+<div class="b-act"><span class="skip">Skip</span><span class="pill">Continue</span></div><i class="hbar"></i></div></div></div></div></div>
+<div class="par z" data-depth="-.1" data-px=".12"><div class="phone main" style="--wn:322"><div class="bez"><div class="screen"><div class="scr home" data-home><div aria-hidden="true"><div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM2.6 6.1a7.4 7.4 0 0 1 10.8 0l-1.3 1.4a5.5 5.5 0 0 0-8.2 0zM0 3.2a11 11 0 0 1 16 0l-1.3 1.4a9.1 9.1 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.2"/><rect x="24" y="4.5" width="2.2" height="4" rx="1"/></svg></span></div><i class="isl"></i>
+<div class="h-head"><span class="av"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.5"/><path d="M3 18c0-4 3-6 7-6s7 2 7 6z"/></svg></span><div><small data-greet>Good morning,</small><b>Meed</b></div><span class="flag"><i></i><i></i><i></i><svg viewBox="0 0 10 6"><path d="m1 1 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+<div class="h-amt"><span class="sym" data-sym>₦</span><span class="num" data-total="6000">6,000</span><span class="cents">.05</span></div>
+<div class="h-cap">Total money spent today</div>
+<div class="h-card"><div class="row"><div><small>This week</small><b data-week>₦23,980</b></div><span class="chip">Thu was your peak</span></div>
+<div class="h-graph"><svg class="gr" viewBox="0 0 330 150"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e6bf6" stop-opacity=".35"/><stop offset="1" stop-color="#0e6bf6" stop-opacity="0"/></linearGradient></defs>
+<path class="gr-area" d="M4 80C30 50 62 30 90 66S128 98 150 62S190 6 232 34V134H4Z" fill="url(#g1)"/>
+<path class="gr-line" pathLength="1" d="M4 80C30 50 62 30 90 66S128 98 150 62S190 6 232 34" fill="none" stroke="#0e6bf6" stroke-width="3" stroke-linecap="round"/>
+<path class="gr-dash" d="M232 34C262 52 300 66 326 68" fill="none" stroke="#9ab8ff" stroke-width="2" stroke-dasharray="3 6"/>
+<line class="gr-drop" x1="232" y1="34" x2="232" y2="134" stroke="#9ab8ff" stroke-width="1.5" stroke-dasharray="3 4"/>
+<circle class="gr-halo" cx="232" cy="34" r="13" fill="#0e6bf6" opacity=".22"/><circle class="gr-dot" cx="232" cy="34" r="6" fill="#fff" stroke="#0e6bf6" stroke-width="3"/></svg><span class="tip" data-tip>₦6,000 today</span></div>
+<div class="h-days"><span>M</span><span>T</span><span>W</span><span>T</span><span class="on">F</span><span>S</span><span>S</span></div><div class="h-tap">Tap for insights ›</div></div>
+<div class="h-rec"><span>RECENT</span><span class="lnk">See all ›</span></div>
+<div class="h-list" data-list><div class="tx"><i class="cat">🚗</i><span>Transportation</span><b>₦3,280</b><svg class="ed" viewBox="0 0 16 16"><path d="M11.5 1.8 14.2 4.5 5 13.7 1.6 14.4 2.3 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="tx"><i class="cat">🚗</i><span>Transportation</span><b>₦3,280</b><svg class="ed" viewBox="0 0 16 16"><path d="M11.5 1.8 14.2 4.5 5 13.7 1.6 14.4 2.3 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="tx"><i class="cat">🚗</i><span>Transportation</span><b>₦3,280</b><svg class="ed" viewBox="0 0 16 16"><path d="M11.5 1.8 14.2 4.5 5 13.7 1.6 14.4 2.3 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div></div><button type="button" class="h-add" data-add><span aria-hidden="true">+</span> Add expense<i class="hint" aria-hidden="true">Try it</i></button><i class="hbar"></i></div></div></div></div></div>
+<div class="par" data-depth=".08" data-px=".6"><div class="chip-f c1"><small>Today</small><b data-today>₦6,000.05</b></div></div>
+<div class="par" data-depth=".12" data-px="-.6"><div class="chip-f c2"><small>🔥 Streak</small><b>12 days in a row</b></div></div>
+<div class="par" data-depth=".06" data-px=".45"><div class="chip-f c3"><small>Monthly budget</small><b>₦17,360 left</b></div></div>
+</div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-t" id="marq"><span>Log expenses in seconds</span><i aria-hidden="true">✦</i><span>See where your money goes</span><i aria-hidden="true">✦</i><span>Your money, your rules</span><i aria-hidden="true">✦</i><span>Any currency</span><i aria-hidden="true">✦</i><span>Any language</span><i aria-hidden="true">✦</i><span>Private by design</span><i aria-hidden="true">✦</i><span>Go for freedom</span><i aria-hidden="true">✦</i><span>Log expenses in seconds</span><i aria-hidden="true">✦</i><span>See where your money goes</span><i aria-hidden="true">✦</i><span>Your money, your rules</span><i aria-hidden="true">✦</i><span>Any currency</span><i aria-hidden="true">✦</i><span>Any language</span><i aria-hidden="true">✦</i><span>Private by design</span><i aria-hidden="true">✦</i><span>Go for freedom</span><i aria-hidden="true">✦</i></div></div>
+
+<section class="feat" id="features" aria-labelledby="h-feat">
+<div class="wrap">
+<div class="head c"><p class="eyebrow sm" data-reveal>FEATURES</p><h2 id="h-feat" data-split><span class="w"><span style="--i:0">Money</span></span> <span class="w"><span style="--i:1">tracking</span></span> <span class="w"><span style="--i:2">that</span></span> <span class="w"><span style="--i:3">stays</span></span> <span class="w"><span style="--i:4">out</span></span> <span class="w"><span style="--i:5">of</span></span> <span class="w"><span style="--i:6">your</span></span> <span class="w"><span style="--i:7">way.</span></span></h2><p class="lead" data-reveal style="--d:200">Open, add, done. Everything else — totals, patterns, budgets — takes care of itself.</p></div>
+<div class="bento">
+<article class="bc c-a" data-reveal data-tilt><span class="tag">DAILY TOTAL</span><div class="big" data-count="6000.05" data-dec="2" data-prefix="₦">₦6,000.05</div><p>Know what you’ve spent today the moment you open the app. Your week at a glance, with a gentle nudge when a day runs high.</p>
+<svg class="wave" viewBox="0 0 780 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e6bf6" stop-opacity=".22"/><stop offset="1" stop-color="#0e6bf6" stop-opacity="0.02"/></linearGradient></defs><path class="gr-area" d="M0 120C70 70 120 60 180 105S270 125 340 55S450 30 520 65V190H0Z" fill="url(#g2)"/><path class="gr-line" pathLength="1" d="M0 120C70 70 120 60 180 105S270 125 340 55S450 30 520 65" fill="none" stroke="#0e6bf6" stroke-width="3.5" stroke-linecap="round"/><path class="gr-dash" d="M520 65C580 90 680 112 780 118" fill="none" stroke="#9ab8ff" stroke-width="3" stroke-dasharray="4 8"/><circle class="gr-dot" cx="520" cy="65" r="8" fill="#fff" stroke="#0e6bf6" stroke-width="3.5"/></svg></article>
+<article class="bc c-b" data-reveal data-tilt style="--d:100"><h3>Log in seconds.</h3><p>One tap on “Add expense”, pick a category, done. No spreadsheets, no friction.</p><div class="pills"><span>🚗 Transport</span><span>🍔 Food</span><span>🛍 Shopping</span><span>🎬 Fun</span><span>💡 Bills</span></div></article>
+<article class="bc c-c" data-reveal data-tilt><h3>Spot your habits.</h3><p>A monthly heatmap shows your heavy days. Keep a streak going.</p><div class="hm" aria-hidden="true"><i class="l0" style="--n:0"></i><i class="l2" style="--n:1"></i><i class="l1" style="--n:2"></i><i class="l3" style="--n:3"></i><i class="l0" style="--n:4"></i><i class="l4" style="--n:5"></i><i class="l1" style="--n:6"></i><i class="l2" style="--n:7"></i><i class="l2" style="--n:8"></i><i class="l3" style="--n:9"></i><i class="l0" style="--n:10"></i><i class="l2" style="--n:11"></i><i class="l4" style="--n:12"></i><i class="l0" style="--n:13"></i><i class="l1" style="--n:14"></i><i class="l3" style="--n:15"></i><i class="l1" style="--n:16"></i><i class="l0" style="--n:17"></i><i class="l2" style="--n:18"></i><i class="l4" style="--n:19"></i><i class="l1" style="--n:20"></i><i class="l0" style="--n:21"></i><i class="l3" style="--n:22"></i><i class="l3" style="--n:23"></i><i class="l2" style="--n:24"></i><i class="l3" style="--n:25"></i><i class="l2" style="--n:26"></i><i class="l4" style="--n:27"></i><i class="l0" style="--n:28"></i><i class="l0" style="--n:29"></i><i class="l0" style="--n:30"></i><i class="l0" style="--n:31"></i><i class="l0" style="--n:32"></i><i class="l0" style="--n:33"></i><i class="l0" style="--n:34"></i></div><span class="streak">🔥 12-day streak</span></article>
+<article class="bc c-d" data-reveal data-tilt style="--d:100"><h3>Where it went.</h3><div class="cat"><div><span>Food & Dining</span><span>28%</span></div><div class="trk"><i style="--w:92%;background:#f59e0b"></i></div></div><div class="cat"><div><span>Shopping</span><span>24%</span></div><div class="trk"><i style="--w:80%;background:#8b5cf6"></i></div></div><div class="cat"><div><span>Bills & Utilities</span><span>22%</span></div><div class="trk"><i style="--w:72%;background:#10b981"></i></div></div><div class="cat"><div><span>Transport</span><span>17%</span></div><div class="trk"><i style="--w:55%;background:#0e6bf6"></i></div></div><div class="cat"><div><span>Entertainment</span><span>8%</span></div><div class="trk"><i style="--w:28%;background:#ec4899"></i></div></div></article>
+<article class="bc c-e" data-reveal data-tilt style="--d:200"><h3>Budgets that adapt.</h3><p>Set a daily, weekly, monthly or yearly budget. Unspent money carries over.</p><div class="left" data-count="17360" data-prefix="₦" data-suffix=" left">₦17,360 left</div><div class="trk big"><i style="--w:87%"></i></div><small>₦112,640 of ₦130,000 · includes ₦10,000 carried over</small></article>
+<article class="bc c-f" data-reveal data-tilt><h3>Your money, your rules.</h3><p>Track in any currency and use the app in your language. <em>Tap one to try it in the phone above.</em></p><div class="pl-row" role="group" aria-label="Language"><button type="button" class="pl on" data-lang="Good morning,">English</button><button type="button" class="pl" data-lang="Buenos días,">Español</button><button type="button" class="pl" data-lang="Bonjour,">Français</button><button type="button" class="pl" data-lang="Guten Morgen,">Deutsch</button><button type="button" class="pl" data-lang="Bom dia,">Português</button><button type="button" class="pl" data-lang="صباح الخير،">العربية</button></div><div class="pl-row" role="group" aria-label="Currency"><button type="button" class="pl on" data-cur="₦">₦ NGN</button><button type="button" class="pl" data-cur="$">$ USD</button><button type="button" class="pl" data-cur="€">€ EUR</button><button type="button" class="pl" data-cur="£">£ GBP</button><button type="button" class="pl" data-cur="R">R ZAR</button><button type="button" class="pl" data-cur="₵">₵ GHS</button></div></article>
+<article class="bc c-g" data-reveal data-tilt style="--d:100"><h3>Private by design.</h3><p>Your data stays yours. Export it any time, sign in with Google or email, and switch to dark mode when the lights go down.</p><button type="button" class="tg" id="theme-tg" role="switch" aria-checked="false" aria-label="Dark mode"><i></i></button></article>
+</div>
+
+<div class="why" data-reveal><h2>Why I built this</h2><div class="why-in"><div class="gobadge" aria-hidden="true">GO</div><blockquote><p>I kept getting to the end of the month with no idea where my money went. Every app I tried wanted me to sign up, link a bank and set things up first. I’d quit by day three. So I built the one I wished existed: open it, log it, close it. It’s free to try, and I’m still shaping it with the people who use it.</p><cite>Abdulhameed Abdulsalam</cite></blockquote></div></div>
+</div>
+</section>
+
+<section class="tour" id="tour" aria-labelledby="h-tour">
+<div class="wrap">
+<div class="head c"><p class="eyebrow sm" data-reveal>TAKE THE TOUR</p><h2 id="h-tour" data-split><span class="w"><span style="--i:0">Three</span></span> <span class="w"><span style="--i:1">taps</span></span> <span class="w"><span style="--i:2">from</span></span> <span class="w"><span style="--i:3">chaos</span></span> <span class="w"><span style="--i:4">to</span></span> <span class="w"><span style="--i:5">clarity.</span></span></h2></div>
+<div class="trow" data-row><div class="tt" data-reveal="left"><span class="kick">01 — LOG</span><h3>Open. Add. Done.</h3><p>Your day’s total is front and centre. Tap “Add expense” and you’re finished before the cashier hands you the receipt.</p></div><div class="tp"><div class="phone tp-p" style="--wn:300" ><div class="bez"><div class="screen"><div class="scr home" aria-hidden="true"><div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM2.6 6.1a7.4 7.4 0 0 1 10.8 0l-1.3 1.4a5.5 5.5 0 0 0-8.2 0zM0 3.2a11 11 0 0 1 16 0l-1.3 1.4a9.1 9.1 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.2"/><rect x="24" y="4.5" width="2.2" height="4" rx="1"/></svg></span></div><i class="isl"></i>
+<div class="h-head"><span class="av"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.5"/><path d="M3 18c0-4 3-6 7-6s7 2 7 6z"/></svg></span><div><small data-greet>Good morning,</small><b>Meed</b></div><span class="flag"><i></i><i></i><i></i><svg viewBox="0 0 10 6"><path d="m1 1 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+<div class="h-amt"><span class="sym" data-sym>₦</span><span class="num" data-total="6000">6,000</span><span class="cents">.05</span></div>
+<div class="h-cap">Total money spent today</div>
+<div class="h-card"><div class="row"><div><small>This week</small><b data-week>₦23,980</b></div><span class="chip">Thu was your peak</span></div>
+<div class="h-graph"><svg class="gr" viewBox="0 0 330 150"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e6bf6" stop-opacity=".35"/><stop offset="1" stop-color="#0e6bf6" stop-opacity="0"/></linearGradient></defs>
+<path class="gr-area" d="M4 80C30 50 62 30 90 66S128 98 150 62S190 6 232 34V134H4Z" fill="url(#g3)"/>
+<path class="gr-line" pathLength="1" d="M4 80C30 50 62 30 90 66S128 98 150 62S190 6 232 34" fill="none" stroke="#0e6bf6" stroke-width="3" stroke-linecap="round"/>
+<path class="gr-dash" d="M232 34C262 52 300 66 326 68" fill="none" stroke="#9ab8ff" stroke-width="2" stroke-dasharray="3 6"/>
+<line class="gr-drop" x1="232" y1="34" x2="232" y2="134" stroke="#9ab8ff" stroke-width="1.5" stroke-dasharray="3 4"/>
+<circle class="gr-halo" cx="232" cy="34" r="13" fill="#0e6bf6" opacity=".22"/><circle class="gr-dot" cx="232" cy="34" r="6" fill="#fff" stroke="#0e6bf6" stroke-width="3"/></svg><span class="tip" data-tip>₦6,000 today</span></div>
+<div class="h-days"><span>M</span><span>T</span><span>W</span><span>T</span><span class="on">F</span><span>S</span><span>S</span></div><div class="h-tap">Tap for insights ›</div></div>
+<div class="h-rec"><span>RECENT</span><span class="lnk">See all ›</span></div>
+<div class="h-list" data-list><div class="tx"><i class="cat">🚗</i><span>Transportation</span><b>₦3,280</b><svg class="ed" viewBox="0 0 16 16"><path d="M11.5 1.8 14.2 4.5 5 13.7 1.6 14.4 2.3 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="tx"><i class="cat">🚗</i><span>Transportation</span><b>₦3,280</b><svg class="ed" viewBox="0 0 16 16"><path d="M11.5 1.8 14.2 4.5 5 13.7 1.6 14.4 2.3 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="tx"><i class="cat">🚗</i><span>Transportation</span><b>₦3,280</b><svg class="ed" viewBox="0 0 16 16"><path d="M11.5 1.8 14.2 4.5 5 13.7 1.6 14.4 2.3 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div><div class="h-add"><span>+</span> Add expense</div><i class="hbar"></i></div></div></div></div></div></div>
+<div class="trow rev" data-row><div class="tt" data-reveal="right"><span class="kick">02 — UNDERSTAND</span><h3>See where your money goes.</h3><p>Month and week views, a colour-coded calendar, and plain-language insights like “Fridays are your biggest days.”</p></div><div class="tp"><div class="phone tp-p" style="--wn:300" ><div class="bez"><div class="screen"><div class="scr ins" aria-hidden="true"><div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM2.6 6.1a7.4 7.4 0 0 1 10.8 0l-1.3 1.4a5.5 5.5 0 0 0-8.2 0zM0 3.2a11 11 0 0 1 16 0l-1.3 1.4a9.1 9.1 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.2"/><rect x="24" y="4.5" width="2.2" height="4" rx="1"/></svg></span></div><i class="isl"></i>
+<div class="i-title"><span>‹</span> Insight</div>
+<div class="i-seg"><span class="on">Month</span><span>Week</span></div>
+<div class="i-card"><div class="i-mo"><span>‹</span> November <span>›</span></div><div class="i-row"><b data-count="112640" data-prefix="₦">₦112,640</b><span class="streak">🔥 12-day streak</span></div>
+<div class="i-dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="i-heat"><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="l0"><b>1</b></i><i class="l1" style="--n:2"><b>2</b></i><i class="l2" style="--n:3"><b>3</b></i><i class="l0" style="--n:4"><b>4</b></i><i class="l3" style="--n:5"><b>5</b></i><i class="l4" style="--n:6"><b>6</b></i><i class="l1" style="--n:7"><b>7</b></i><i class="l2" style="--n:8"><b>8</b></i><i class="l2" style="--n:9"><b>9</b></i><i class="l0" style="--n:10"><b>10</b></i><i class="l2" style="--n:11"><b>11</b></i><i class="l4" style="--n:12"><b>12</b></i><i class="l0" style="--n:13"><b>13</b></i><i class="l1" style="--n:14"><b>14</b></i><i class="l3" style="--n:15"><b>15</b></i><i class="l2" style="--n:16"><b>16</b></i><i class="l0" style="--n:17"><b>17</b></i><i class="l2" style="--n:18"><b>18</b></i><i class="l4" style="--n:19"><b>19</b></i><i class="l2" style="--n:20"><b>20</b></i><i class="l1" style="--n:21"><b>21</b></i><i class="l3" style="--n:22"><b>22</b></i><i class="l3" style="--n:23"><b>23</b></i><i class="l3" style="--n:24"><b>24</b></i><i class="l2" style="--n:25"><b>25</b></i><i class="l2" style="--n:26"><b>26</b></i><i class="l3 cur" style="--n:27"><b>27</b></i><i class="fut"><b>28</b></i><i class="fut"><b>29</b></i></div>
+<div class="i-leg"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div></div>
+<div class="i-call"><b>Fridays are your biggest days — ₦7,100 on average.</b></div>
+<div class="i-bud"><div class="row"><b>Monthly budget</b><b class="blue">₦17,360 left</b></div><div class="bar"><i></i></div><small>₦112,640 of ₦130,000 · includes ₦10,000 carried over</small><div class="btnrow"><span class="pill">Set Budget</span></div></div>
+<i class="hbar"></i></div></div></div></div></div></div>
+<div class="trow" data-row><div class="tt" data-reveal="left"><span class="kick">03 — CONTROL</span><h3>Set a budget. Stick to it.</h3><p>Pick a budget for the day, week, month or year and watch it update with every spend.</p></div><div class="tp"><div class="phone tp-p" style="--wn:300" ><div class="bez"><div class="screen"><div class="scr bud" aria-hidden="true"><div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM2.6 6.1a7.4 7.4 0 0 1 10.8 0l-1.3 1.4a5.5 5.5 0 0 0-8.2 0zM0 3.2a11 11 0 0 1 16 0l-1.3 1.4a9.1 9.1 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.2"/><rect x="24" y="4.5" width="2.2" height="4" rx="1"/></svg></span></div><i class="isl"></i>
+<div class="b-title">Set Your Budget</div><p class="b-sub">Track your spending against a budget and see your pulse rate improve</p>
+<div class="b-lab">BUDGET AMOUNT</div><div class="b-in"><span class="sym">₦</span><span class="val" data-type="130,000">0.00</span><i class="caret"></i></div>
+<div class="b-for">This is my budget for:</div>
+<div class="b-seg"><span>Daily</span><span>Weekly</span><span class="on">Monthly</span><span>Yearly</span></div>
+<div class="b-act"><span class="skip">Skip</span><span class="pill">Continue</span></div><i class="hbar"></i></div></div></div></div></div></div>
+<h2 class="qf-h" data-reveal>Quick facts</h2>
+<ul class="facts"><li data-reveal style="--d:0"><span aria-hidden="true">📅</span>Add to any past day</li><li data-reveal style="--d:70"><span aria-hidden="true">📈</span>7-day graph</li><li data-reveal style="--d:140"><span aria-hidden="true">🟦</span>Monthly heatmap</li><li data-reveal style="--d:210"><span aria-hidden="true">🔥</span>Logging streak</li><li data-reveal style="--d:0"><span aria-hidden="true">🎯</span>Daily, weekly or monthly budget</li><li data-reveal style="--d:70"><span aria-hidden="true">🧩</span>8 ready-made categories</li><li data-reveal style="--d:140"><span aria-hidden="true">💱</span>49 currencies</li><li data-reveal style="--d:210"><span aria-hidden="true">✈️</span>Works offline</li><li data-reveal style="--d:0"><span aria-hidden="true">🌙</span>Dark mode</li><li data-reveal style="--d:70"><span aria-hidden="true">📄</span>Export to CSV</li><li data-reveal style="--d:140"><span aria-hidden="true">♿</span>Large-text and screen-reader support</li></ul>
+</div>
+</section>
+
+<section class="real" aria-labelledby="h-real">
+<div class="wrap">
+<div class="head c"><p class="eyebrow sm" data-reveal>BUILT FOR REAL LIFE</p><h2 id="h-real" data-split><span class="w"><span style="--i:0">Simple</span></span> <span class="w"><span style="--i:1">enough</span></span> <span class="w"><span style="--i:2">for</span></span> <span class="w"><span style="--i:3">every</span></span> <span class="w"><span style="--i:4">day.</span></span></h2></div>
+<div class="cards">
+<figure class="pc" data-reveal data-tilt><img src="assets/carousel-1.webp" width="393" height="852" loading="lazy" alt="Phone held in a hand showing the GOfinancial home screen. Text: Log expenses in seconds."></figure>
+<figure class="pc" data-reveal data-tilt style="--d:120"><img src="assets/carousel-2.webp" width="393" height="852" loading="lazy" alt="A woman looking puzzled at her phone. Text: See where your money goes."></figure>
+<figure class="pc" data-reveal data-tilt style="--d:240"><img src="assets/carousel-3.webp" width="393" height="852" loading="lazy" alt="A man in a hat checking his phone. Text: Your money, your rules."></figure>
+</div>
+<div class="help" data-reveal><h2>Help shape it.</h2><p>GOfinancial is in testing. Join the tester group, tell us what annoys you, and your feedback goes straight into the app.</p><a class="btn b-p" data-magnetic data-link="whatsapp" href="#whatsapp-pending" data-event="cta_whatsapp_click">Join the WhatsApp group</a></div>
+</div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq">
+<div class="wrap">
+<div class="head c"><p class="eyebrow sm" data-reveal>FAQ</p><h2 id="h-faq" data-split><span class="w"><span style="--i:0">Good</span></span> <span class="w"><span style="--i:1">questions.</span></span></h2></div>
+<div class="qs" data-reveal><div class="q open"><h3><button type="button" aria-expanded="true" aria-controls="a0" id="qb0"><span>Is it free?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a0" role="region" aria-labelledby="qb0"><div><p>Yes, it&#x27;s free to use while we test. If paid extras come later, logging your expenses will stay free.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="qb1"><span>Do I need to create an account?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a1" role="region" aria-labelledby="qb1"><div><p>No. Pick a username and start. No email, phone number or password.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="qb2"><span>Does it connect to my bank?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a2" role="region" aria-labelledby="qb2"><div><p>No. You log what you spend yourself. That&#x27;s what makes it work for cash and small purchases too.</p></div></div></div><div class="q open"><h3><button type="button" aria-expanded="true" aria-controls="a3" id="qb3"><span>Where is my data stored? Can you see it?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a3" role="region" aria-labelledby="qb3"><div><p>Your expenses are saved only on your phone. We don&#x27;t receive your amounts, categories or descriptions. If usage stats are switched on, the app sends only an anonymous ID, phone type, app version, language, currency and a daily &quot;app opened&quot; signal, so we can count active users.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="qb4"><span>Does it work without internet?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a4" role="region" aria-labelledby="qb4"><div><p>Yes. Everything works offline.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="qb5"><span>What happens if I change or lose my phone?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a5" role="region" aria-labelledby="qb5"><div><p>Today your data lives on that phone only. Export to CSV from Settings to keep a copy. Backup and sync are not available yet.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="qb6"><span>Can I use it on iPhone?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a6" role="region" aria-labelledby="qb6"><div><p>Yes, through the web version in Safari. Tap Share, then &quot;Add to Home Screen&quot; to use it like an app. A native iPhone app is planned.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a7" id="qb7"><span>Is it on the Play Store?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a7" role="region" aria-labelledby="qb7"><div><p>Not yet. Android testers can install the test build from our link. The store listing is coming in January 2027.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a8" id="qb8"><span>Which currencies are supported?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a8" role="region" aria-labelledby="qb8"><div><p>49, including Naira, US Dollar, Pound, Euro, Cedi, Rand and Shilling. You can change currency in Settings.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a9" id="qb9"><span>I forgot to log something yesterday. Can I add it?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a9" role="region" aria-labelledby="qb9"><div><p>Yes. When adding an expense, pick Yesterday or any earlier day. You can also add from the History screen.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a10" id="qb10"><span>Can I delete my data?</span><i aria-hidden="true"></i></button></h3><div class="ans" id="a10" role="region" aria-labelledby="qb10"><div><p>Yes. Settings, then Delete all data, removes everything from the phone.</p></div></div></div></div>
+</div>
+</section>
+
+<section class="get" id="get" aria-label="Get the app">
+<div class="wrap"><div class="gbox" id="gbox"><div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
+<h2 data-split><span class="w"><span style="--i:0">Ready</span></span> <span class="w"><span style="--i:1">to</span></span> <span class="w"><span style="--i:2">go</span></span> <span class="w"><span style="--i:3">for</span></span> <span class="w"><span style="--i:4">freedom?</span></span></h2>
+<p data-reveal style="--d:300">Download GOfinancial and take control of your spending today.</p>
+<div data-reveal style="--d:400"><div class="ctas inv" data-cta>
+<div class="cta-i cta-web"><a class="btn b-p" data-magnetic href="https://themeed9.github.io/GOfinancialBuild" data-event="cta_web_click">Open the web app</a></div>
+<div class="cta-i cta-and"><a class="btn b-o" data-magnetic data-link="apk" href="#apk-pending" data-event="cta_android_click">Download for Android</a><small>Test build. Your phone may ask you to allow installs from this source.</small></div>
+</div></div></div></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap fi">
+<div><a class="brand" href="./" aria-label="GOfinancial home"><img src="assets/logo.png" width="30" height="23" alt=""><span>GOfinancial</span></a><p class="copy">© <span data-year>2026</span> GOfinancial · Go for freedom.</p></div>
+<nav aria-label="Footer"><a href="mailto:contacthameedhere9@gmail.com">contacthameedhere9@gmail.com</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a data-link="whatsapp" href="#whatsapp-pending" data-event="cta_whatsapp_click">WhatsApp group</a></nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js" defer></script>
+</body>
+</html>
