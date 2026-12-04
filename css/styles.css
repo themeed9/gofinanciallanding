@@ -325,10 +325,40 @@ h2{font-size:clamp(2.1rem,5vw,3.5rem)}
   .tp .phone{--wn:280}
 }
 @media(max-width:420px){.facts{grid-template-columns:1fr}.hero h1{font-size:2.5rem}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js [data-reveal],.js [data-split] .w>span,.js .par>.phone,.js .par>.chip-f{opacity:1!important;transform:none!important;filter:none!important;translate:none!important;scale:1!important}
-  .js .gr-line{stroke-dashoffset:0}.js .gr-area,.js .gr-dash,.js .gr-drop,.js .gr-dot,.js .gr-halo,.js .tip{opacity:1;scale:1}
-  .js .i-heat i,.js .hm i{opacity:1;transform:none}.js .trk i,.js .bar i{transform:none}
+/* touch press ripple */
+.rip{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:currentColor;opacity:.22;pointer-events:none;animation:rip .75s var(--e) forwards}
+@keyframes rip{to{transform:scale(16);opacity:0}}
+.pl,.facts li{position:relative;overflow:hidden}
+.stage{touch-action:pan-y}
+
+/* footer motion switch */
+.mo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;font-size:.9rem;font-weight:500;transition:border-color .3s,color .3s}
+.mo:hover{border-color:var(--blue);color:var(--blue-text)}
+.mo i{width:30px;height:18px;border-radius:99px;background:var(--line);position:relative;transition:background .3s}
+.mo i::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.mo[aria-pressed=true] i{background:var(--blue)}.mo[aria-pressed=true] i::after{transform:translateX(12px)}
+
+/* small screens: keep the floating chips */
+@media(max-width:760px){
+  .chip-f{display:block;font-size:.72rem;padding:8px 12px;border-radius:14px}
+  .chip-f b{font-size:.85rem}
+  .par:has(.c1){left:1.5%;right:auto;top:52%}
+  .par:has(.c2){right:1.5%;left:auto;top:68%}
+  .par:has(.c3){display:none}
 }
+
+/* REDUCED MOTION (follows the system setting unless the visitor turns animations on in the footer).
+   Gentle mode: no parallax, tilt, looping or large movement. Soft fades, counters and chart drawing stay. */
+html[data-motion=reduced]{scroll-behavior:auto}
+html[data-motion=reduced] :is(.bez,.chip-f,.gr-halo,.hint,.marq-t,.o1,.o2,.gobadge){animation:none}
+html[data-motion=reduced] .btn::after{display:none}
+html[data-motion=reduced] .js [data-reveal],html[data-motion=reduced].js [data-reveal]{transform:translate3d(0,12px,0);filter:none;transition-duration:.6s,.6s,.4s}
+html[data-motion=reduced].js [data-reveal=left],html[data-motion=reduced].js [data-reveal=right]{transform:translate3d(0,12px,0)}
+html[data-motion=reduced].js [data-reveal].in{transform:none}
+html[data-motion=reduced].js [data-split] .w>span{transform:translateY(55%);transition-duration:.6s}
+html[data-motion=reduced].js [data-split].in .w>span{transform:none}
+html[data-motion=reduced].js .par>.phone,html[data-motion=reduced].js .par>.chip-f{translate:0 24px;scale:.97;transition-duration:.8s,.8s,.8s}
+html[data-motion=reduced].js .stage.in .par>.phone,html[data-motion=reduced].js .stage.in .par>.chip-f{translate:0 0;scale:1}
+html[data-motion=reduced] .tp .phone{transform:none}
+html[data-motion=reduced] .gbox{transform:none}
+html[data-motion=reduced] .rip{display:none}

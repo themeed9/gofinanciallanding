@@ -11,7 +11,8 @@
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  var reduced = function () { return root.dataset.motion === 'reduced'; };
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var clamp = function (n, a, b) { return Math.min(b, Math.max(a, n)); };
   var fmt = function (n, dec) { return n.toLocaleString('en-US', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); };
@@ -87,7 +88,7 @@
   }
 
   /* ===== Theme ===== */
-  var root = document.documentElement, tg = $('#theme-tg');
+  var tg = $('#theme-tg');
   function setTheme(t, save) {
     root.dataset.theme = t;
     if (tg) tg.setAttribute('aria-checked', t === 'dark');
@@ -103,7 +104,7 @@
   function countTo(el, to, opts) {
     opts = opts || {};
     var dec = opts.dec || 0, pre = opts.prefix || '', suf = opts.suffix || '', from = opts.from || 0, dur = opts.dur || 1800;
-    if (reduce) { el.textContent = pre + fmt(to, dec) + suf; return; }
+    if (reduced()) dur = Math.min(dur, 700);
     var t0 = performance.now();
     (function step(t) {
       var p = clamp((t - t0) / dur, 0, 1), k = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
@@ -138,7 +139,7 @@
   /* home screen total counts up on load */
   var tot = $('[data-total]', stage);
   var state = { total: 6000, cents: .05, cur: '₦', week: 23980, n: 0 };
-  if (tot && !reduce) setTimeout(function () { countTo(tot, state.total, { dur: 2200 }); }, 700);
+  if (tot) setTimeout(function () { countTo(tot, state.total, { dur: 2200 }); }, 700);
 
   /* budget typing */
   $$('[data-type]').forEach(function (el) {
@@ -146,7 +147,7 @@
     new IntersectionObserver(function (es, o) {
       es.forEach(function (x) {
         if (!x.isIntersecting || done) return; done = true; o.disconnect();
-        if (reduce) { el.textContent = txt; el.classList.add('go'); return; }
+        if (reduced()) { el.textContent = txt; el.classList.add('go'); return; }
         var i = 0; el.textContent = '';
         setTimeout(function type() {
           el.classList.add('go'); el.textContent = txt.slice(0, ++i);
@@ -180,7 +181,7 @@
   $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () {
     $$('[data-lang]').forEach(function (x) { x.classList.toggle('on', x === b); });
     $$('[data-greet]').forEach(function (g) { g.textContent = b.getAttribute('data-lang'); });
-    if (stage) stage.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    if (stage) stage.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
   }); });
   $$('[data-cur]').forEach(function (b) { b.addEventListener('click', function () {
     $$('[data-cur]').forEach(function (x) { x.classList.toggle('on', x === b); });
@@ -205,22 +206,46 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['features', 'tour', 'faq'].forEach(function (id) { var s = document.getElementById(id); if (s) so.observe(s); });
 
-  if (reduce) return; // everything below is motion only
+  /* ===== Motion switch (follows the system setting; the visitor can override it) ===== */
+  var mtg = $('#motion-tg');
+  function setMotion(m, save) {
+    root.dataset.motion = m;
+    if (mtg) { mtg.setAttribute('aria-pressed', m === 'full'); $('span', mtg).textContent = m === 'full' ? 'Animations on' : 'Animations off'; }
+    if (save) { try { localStorage.setItem('gof-motion', m); } catch (e) {} }
+  }
+  setMotion(root.dataset.motion || 'full', false);
+  if (mtg) mtg.addEventListener('click', function () {
+    var next = reduced() ? 'full' : 'reduced';
+    setMotion(next, true);
+    toast(next === 'full' ? 'Animations on.' : 'Animations off.');
+  });
+  var savedMotion = null; try { savedMotion = localStorage.getItem('gof-motion'); } catch (e) {}
+  if (reduced() && !savedMotion) setTimeout(function () { toast('Animations are reduced to match your phone settings. Turn them on in the footer.'); }, 3500);
 
   /* ===== Marquee reacts to scroll speed ===== */
   var mq = $('#marq'), mqa = mq && mq.getAnimations && mq.getAnimations()[0], rate = 1;
   /* ===== Scroll engine ===== */
-  var nav = $('#nav'), bar = $('.progress i'), rows = $$('[data-row]'), gbox = $('#gbox');
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var nav = $('#nav'), bar = $('.progress'), rows = $$('[data-row]'), gbox = $('#gbox'), cards = $$('[data-tilt]');
   var pars = $$('.par'), hero = $('#top'), lastY = scrollY, vel = 0, ticking = false, mx = 0, my = 0, tx = 0, ty = 0, sent = false;
   function frame() {
-    var y = scrollY, vh = innerHeight, doc = document.documentElement;
+    var y = scrollY, vh = innerHeight, doc = document.documentElement, calm = reduced();
     vel = vel * .86 + (y - lastY) * .14;
-    if (nav) { nav.classList.toggle('scrolled', y > 40); nav.classList.toggle('hide', y > lastY + 2 && y > 320 ? true : (y < lastY - 2 ? false : nav.classList.contains('hide'))); }
+    if (nav) {
+      nav.classList.toggle('scrolled', y > 40);
+      nav.classList.toggle('hide', calm ? false : (y > lastY + 2 && y > 320 ? true : (y < lastY - 2 ? false : nav.classList.contains('hide'))));
+    }
     lastY = y;
-    bar.parentNode.style.setProperty('--sp', clamp(y / (doc.scrollHeight - vh), 0, 1));
+    bar.style.setProperty('--sp', clamp(y / (doc.scrollHeight - vh), 0, 1));
     if (!sent && (y + vh) / doc.scrollHeight >= .75) { sent = true; track('scroll_75'); }
+    if (calm) {
+      if (mqa) mqa.updatePlaybackRate(1);
+      pars.forEach(function (p) { p.style.transform = ''; });
+      cards.forEach(function (c) { c.style.scale = ''; c.style.rotate = ''; });
+      ticking = false; return;
+    }
     if (mqa) { rate += ((1 + Math.min(Math.abs(vel) * .35, 8) * (vel < 0 ? -1 : 1)) - rate) * .12; mqa.updatePlaybackRate(rate || 1); }
-    // hero parallax (scroll + pointer)
+    // hero parallax (scroll + pointer or touch drag)
     tx += (mx - tx) * .08; ty += (my - ty) * .08;
     if (y < vh * 1.3) pars.forEach(function (p) {
       var dp = parseFloat(p.getAttribute('data-depth')) || 0, px = parseFloat(p.getAttribute('data-px')) || 0;
@@ -232,6 +257,14 @@
       if (b.bottom < -100 || b.top > vh + 100) return;
       r.style.setProperty('--p', clamp((vh - b.top) / (vh + b.height), 0, 1).toFixed(3));
     });
+    // touch screens have no hover, so cards lean and grow as they pass the middle of the screen
+    if (!fine) cards.forEach(function (c) {
+      var b = c.getBoundingClientRect();
+      if (b.bottom < -50 || b.top > vh + 50) return;
+      var p = clamp(((b.top + b.height / 2) - vh / 2) / (vh / 2), -1, 1);
+      c.style.scale = (1 - Math.min(Math.abs(p), 1) * .06).toFixed(3);
+      c.style.rotate = (p * 1.6).toFixed(2) + 'deg';
+    });
     // final CTA grows into view
     if (gbox) { var g = gbox.getBoundingClientRect(); gbox.style.setProperty('--gp', clamp((vh - g.top) / (vh * .7), 0, 1).toFixed(3)); }
     ticking = false;
@@ -240,18 +273,33 @@
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick);
   (function loop() { frame(); if (Math.abs(mx - tx) > .001 || Math.abs(my - ty) > .001 || Math.abs(vel) > .05) requestAnimationFrame(loop); else setTimeout(function () { requestAnimationFrame(loop); }, 120); })();
 
-  /* ===== Pointer effects (desktop) ===== */
-  if (fine) {
-    var spot = $('.spot');
-    hero.addEventListener('pointermove', function (e) {
-      var b = hero.getBoundingClientRect();
-      mx = (e.clientX - b.left) / b.width * 2 - 1; my = (e.clientY - b.top) / b.height * 2 - 1;
-      spot.style.setProperty('--mx', (e.clientX - b.left) + 'px'); spot.style.setProperty('--my', (e.clientY - b.top) + 'px');
-    });
-    hero.addEventListener('pointerleave', function () { mx = 0; my = 0; });
+  /* ===== Hero: pointer on desktop, finger drag on phones ===== */
+  var spot = $('.spot');
+  function aim(e) {
+    var b = hero.getBoundingClientRect();
+    mx = (e.clientX - b.left) / b.width * 2 - 1; my = (e.clientY - b.top) / b.height * 2 - 1;
+    spot.style.setProperty('--mx', (e.clientX - b.left) + 'px'); spot.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  }
+  hero.addEventListener('pointermove', function (e) { if (!reduced()) aim(e); });
+  hero.addEventListener('pointerdown', function (e) { if (!reduced() && e.pointerType !== 'mouse') aim(e); });
+  ['pointerleave', 'pointerup', 'pointercancel'].forEach(function (t) { hero.addEventListener(t, function () { mx = 0; my = 0; }); });
 
-    $$('[data-tilt]').forEach(function (c) {
+  /* ===== Press ripple (touch and mouse) ===== */
+  document.addEventListener('pointerdown', function (e) {
+    if (reduced()) return;
+    var t = e.target.closest && e.target.closest('.btn,.bc,.pl,.facts li,.pc,.tg,.q button');
+    if (!t) return;
+    var b = t.getBoundingClientRect(), r = document.createElement('i');
+    r.className = 'rip'; r.style.left = (e.clientX - b.left) + 'px'; r.style.top = (e.clientY - b.top) + 'px';
+    if (getComputedStyle(t).position === 'static') t.style.position = 'relative';
+    t.appendChild(r); setTimeout(function () { r.remove(); }, 800);
+  });
+
+  /* ===== Pointer effects (desktop only: need a hover-capable mouse) ===== */
+  if (fine) {
+    cards.forEach(function (c) {
       c.addEventListener('pointermove', function (e) {
+        if (reduced()) return;
         var b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
         c.style.setProperty('--gx', (x * 100) + '%'); c.style.setProperty('--gy', (y * 100) + '%');
         c.style.transform = 'perspective(900px) rotateX(' + ((.5 - y) * 7).toFixed(2) + 'deg) rotateY(' + ((x - .5) * 9).toFixed(2) + 'deg) translateY(-6px)';
@@ -262,6 +310,7 @@
 
     $$('[data-magnetic]').forEach(function (m) {
       m.addEventListener('pointermove', function (e) {
+        if (reduced()) return;
         var b = m.getBoundingClientRect();
         m.style.transform = 'translate(' + ((e.clientX - b.left - b.width / 2) * .22).toFixed(1) + 'px,' + ((e.clientY - b.top - b.height / 2) * .32).toFixed(1) + 'px)';
       });
